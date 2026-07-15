@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Future Event Countdown</title>
+</head>
+<body>
+
+<h2>Future Event Countdown</h2>
+
+<input type="datetime-local" id="event">
+<button onclick="show()">Remaining Time</button>
+
+<p id="result"></p>
+
+<script>
+
+function show() {
+
+    let event = new Date(document.getElementById("event").value);
+    let today = new Date();
+
+    let time = event.getTime() - today.getTime();
+
+    let days = time / (1000 * 60 * 60 * 24);
+    let hours = time / (1000 * 60 * 60);
+    let minutes = time / (1000 * 60);
+    let seconds = time / 1000;
+
+    document.getElementById("result").innerHTML =
+    "Remaining Days: " + days + "<br>" +
+    "Remaining Hours: " + hours + "<br>" +
+    "Remaining Minutes: " + minutes + "<br>" +
+    "Remaining Seconds: " + seconds;
+
+}
+
+</script>
+
+</body>
+</html>
